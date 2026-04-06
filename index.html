@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>RPA Practical Code Copier</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+padding:40px;
+}
+
+h1{
+color:#333;
+margin-bottom:30px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+max-width:700px;
+margin:auto;
+}
+
+button{
+padding:15px;
+font-size:15px;
+border:none;
+border-radius:8px;
+background:#007BFF;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+<script>
+
+function copyCode(text){
+navigator.clipboard.writeText(text);
+alert("Text copied successfully!");
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>RPA Practicals</h1>
+<p>Click any practical to copy the full text</p>
+
+<div class="container">
+
+<button onclick="copyCode(p1)">Even Odd Checker</button>
+<button onclick="copyCode(p2)">Mouse Event</button>
+<button onclick="copyCode(p3)">Web Recording</button>
+<button onclick="copyCode(p4)">Publish Utility</button>
+<button onclick="copyCode(p5)">Summarize and Translate</button>
+<button onclick="copyCode(p6)">Word Plugin</button>
+<button onclick="copyCode(p7)">Names Count with a</button>
+<button onclick="copyCode(p8)">Decision Statements</button>
+<button onclick="copyCode(p9)">Excel Plugin</button>
+<button onclick="copyCode(p10)">SMTP</button>
+
+</div>
+
+<script>
+
+let p1 = `
+Add activity -> Input Dialog
+Dialog Title : “ODD OR EVEN CHECKER”
+Input Label : “Enter the Number: “
+Then in Data Manager click on create variable  num Data Type: Int32
+Value entered in Input Dialog: num
+Then add activity  Switch
+In Expression : num Mod 2
+Then click add case -> In body add activity message box
+In message box type :
+“The number ” + num.ToString + “ is Even.”
+In Default, add activity  Message Box 
+“The number ” + num.ToString + “ is Odd.” Run.
+`;
+
+let p2 = `
+Add activity Trigger Scope  In Triggers  click on drop trigger activity here
+Mouse Trigger
+Select Win and Mouse Button: BTN_LEFT
+Then in sequence drag and drop “ Use Application Browser”
+And open Command prompt and select the screen.
+Then in Do, add activity Message Box
+“Mouse Triggered”
+Also, use Click activity below message box 
+and select Image from region (2nd option) and select the cross
+button and click confirm the anchor and run.
+`;
+
+let p3 = `
+Add activity-> Use Application Browser
+Open google chrome  search Google
+Then click on Indicate target on screen and select the browser.
+Then click on recording icon(web recorder),
+And select the search bar in the middle below GOOGLE.
+And type amazon and confirm and pause the recording ,
+Then play again and select the Google Search button you will see amazon link 
+Click on the link .
+Click on the search bar and type miraggio enter , 
+Select the miraggio wallets for women, then pause scroll down and start the recorder
+Then click on ratings, and then the name maybe “Harlow Zip Around Wallet..” and new tab will open just click save on the recorder. Come back to UiPath Studio , outside the Use application browser,
+Click on the last + icon and add activity Get Text,
+select the entire browser and enter,
+in Do, click on the ratings and confirm.
+In Data Manager create variable “myapp” -> Scope : Main.
+Click on Do, ratings one and properties panel, Input/Output->Text Value: myapp
+Then after Get Text, last + icon click on it and add activity message box and type myapp
+Run.
+`;
+
+let p4 = `
+Click on the process and do the below steps.
+Add activity Trigger Scope  In Triggers  click on drop trigger activity here
+Mouse Trigger
+Select Win and Mouse Button: BTN_LEFT
+Then in sequence drag and drop “ Use Application Browser”
+And open Command prompt and select the screen.
+Then in Do, add activity Message Box
+“Mouse Triggered”
+Also, use Click activity below message box 
+and select Image from region (2nd option) and select the cross
+button and click confirm the anchor and run.
+After this click on the publish icon, 
+Package Properties Package Name: DEMO_NEWPRACTICAL, click on Next.
+Publish options Publish to: Orchestrator Personal Workspace Feed, click Next, Next, Publish.
+Go to browser, Search for UI Orchestrator, go to automation management tools,
+Click on try ui path for free select the account.
+Then scroll down and click on Default Tenant.
+Click on My Workspace Click on Add Process Package Source NameDEMO_PRACTICAL  Next Click on Next Then Process Details  Display Name: PRACTICAL_NEWPUBLISH Job Priority : Highest Turn on the “Automatically Start Process”click on create.
+Then go to my Workspace Automations Click on Play button beside the DEMO_NEWPRACTICAL Scroll down and in Machine (Any machine) Click on that and select your email id which you have used to login in to uipath studio.  Select the host name also(your laptop name) click on start button.
+You will face credentials error if you authenticate you can click on start and view the practical.
+`;
+
+let p5 = `
+Click on Add activity  Summarize Text
+Connector Activity default connection(techy..) or add a new connection and connect. 
+Close the browser and go to UiPath Studio  and copy a paragraph on ML from chatgpt and paste in Text to Summarize then model name: gpt-5.1-2025-11-13 (OpenAI) 
+Number of summary words: 10 Summary Format: Bulleted List
+Then go to Data Manager click on create variable and make 2 variables:
+result, output , Data type: String, Scope: Main.
+Then select the connector activity box and go to properties Detect language for output: True
+Output (Summary): result
+Then click on add activity  Message Box  Text: result
+Then add activity Translate
+Default(techy0342@gmail.com)   Model name: gpt-5.1-2025-11-13 (OpenAI) Text: result Language : Urdu Select the translate box in properties  Translated text(out) : output.
+Then add activity  message box  Text: output
+Run.
+`;
+
+let p6 = `
+In Data Manager Create 2 variables  Variable Name: wordText, Data Type String, Scope  Main.
+Variable Name: i, Data Type: Int32, Scope : Main, Default Value: {} 1
+Then add activity  while condition: i <= 500
+In Body, add activity Assign  To variable: wordText
+Set Value: wordText + i.ToString + Environment.NewLine
+In Body only, below the Assign activity click on add and add one more Assign
+To variable : i   Set Value : i + 2  Inside body only below this second assign activity  add write text file activity  Write to file  LocalResource.FromPath("C:\Users\dell\Documents\output.txt")  
+For this create an empty notepad txt file named output.txt on this above mentioned location  Text : wordText
+Outside while activity, click on the last + icon and add message box  Text : “Text is written in the file.”
+`;
+
+let p7 = `
+In Data Manager, create 3 variables.
+Variable Name: Names, Data Type: String [] ( Array of [T]  Click on the dropdown and select String), Scope: Main, Default Value: {"Aditya", "Aman", "Anushka", "Taskin", "Tanaya", "Zoya", "Ananya","Ayush"}
+Variable Name: count, Data Type: Int32, Scope: Main.
+Variable Name: val, Data Type: String, Scope: Main.
+Add activity For Each  Properties panel-> Item Name : item  Argument Type: String.
+For Each item activity  In : Names
+Inside Body, add If  Condition: item.StartsWith(“A”). In Then, add assign activity  To variable: count  Set Value: count + 1
+Below assign activity, add one more assign activity  To variable : val  Set Value: val + item + “,”
+Leave Else part as it is. Click on the second last + icon . Come outside the Else part and click on the + icon and add message box activity  
+Text: "Name starting with A : " + val + Environment.NewLine + "The total count is : " + count.ToString
+Run. 
+`;
+
+let p8 = `
+Let’s create Calculator.
+Make 4 variables in data manager.
+Variable name : num1, Data type-> Int32, Scope: Main
+Variable name : num2, Data type-> Int32, Scope: Main
+Variable name : choice, Data type-> String, Scope: Main
+Variable name : result, Data type-> Browse for types  search Double press Enter, Scope: Main
+Add activity  Input DialogDialog Title: “Calculator”  Input Label: “Enter first number” Value entered: num1
+Below this Input Dialog Add one more activity  Input DialogDialog Title: “Calculator”  Input Label: “Enter second number” Value entered: num2
+Below this second Input Dialog Add one more activity  Input DialogDialog Title: “Calculator”  Input Label: “Enter operation (+ - * /)” Value entered: choice
+Go to Activities  Flowchart  Drag and drop below the 3rd Input Dialog activity. Double click on the Flowchart.
+Below the play icon Drag and drop the flow decision on the right side and then properties panel write choice = “+”. Then beside that (True) drag and drop assign from activities section. In assign  To variable : result, Set value: num1 + num2 . Beside this assign drag and drop message box  write in Text: “Addition = “ + result.ToString
+On the left side of the first flow decision drag and drop one more flow decision ( False), in the properties section write choice = “-“   Beside the second flow decision  drag and drop assign (True)  To variable : result, Set value: num1 – num2. Beside the assign drag and drop message box write in Text: “Subtraction = “ + result.ToString
+Below the second flow decision drag and drop one more flow decision (False) and write choice = “*”  Below it drag and drop assign activity (True) To variable : result, Set Value: num1 * num2. Beside the assign drag and drop message box(left side)  Type Text: “Multiplication = “ + result.ToString
+Beside the third flow decision (multiplication) drag and drop fourth flow decision (False) on the right side  write choice = “/”  Below it drag and drop assign activity (True)  To variable : result, Set value : num1 / num2. Beside the assign drag and drop message box (right side)  Type text : “Division = “ + result.ToString
+Also, for the fourth flow decision where you have dropped the assign for division operation (True ) just on the right side of the fourth flow decision drag and drop a message box (False)  Type Text : “Invalid Operation” .
+Run.
+`;
+
+let p9 = `
+Add activity  Excel Process Scope  In Do, add Read Range Workbook File:
+UiPath.Platform.ResourceHandling.LocalResource.FromPath(“C:\Users\dell\Desktop\StudentData.xlsx”)  
+Sheet Name : “Sheet1”  Range:  “A1:C5”
+Click on Read Range Workbook and in Properties, Output  Data Table CTRL + K  give variable name: mvt. Press Enter.
+Then click on Add activity below Read RangeWorkbook inside Do part only, drag and drop Output Data Table as Text  Data Table: mvt   Select the Output Table as Text box and go to properties  create another variable  output  Text  mq
+Inside Do part, below Output Table as Text box, add a message box  Text: “Text from StudentTable” + mq
+In Data Manager, check variables mvt Data Type: Data Table, Scope: Excel Process Scope.
+Another variable  mq  Data Type: String, Scope: Excel Process Scope.
+Close the workbook before running.
+Run.
+If you want to do vice-versa, Data Table to Excel, add activity  Build Data Table  Sr. no (Int32) (1-4) , Name(String) (4 names)  Select Build Data Table  properties  output,data table  dt
+In Data Manager, check variable dt, Data Type: Data Table, Scope: Main
+Below that write range workbook File: “C:\Users\dell\Downloads\rpa1.xlsx”  SheetName: “Sheet1”  Starting Cell : “A2”  Data Table  dt
+Below that add a message box  Text: “Writing Completed in Excel”
+Run. Open the workbook and check.
+`;
+
+let p10 = `
+Go to your mail (techy0342@gmail.com) on your phone  Go to security  Search for App passwords Create a new one “ Testingapp”  Copy the code and click create.
+Drag and drop Input Dialog  Dialog Title : “Email”  Input Label  “Email ID”  Value EnteredCTRL + K variable name : UserEmail, Data Type: String, Scope: Main
+Now below Input Dialog  add activity Send SMTP Email  To : UserEmail, Subject : “Test Email”, Body: “Testing Email For Practical”. Now click on add new connection  My Workspace  Authentication Type: SMTP & POP3 Username and Password  Server Address : smtp.gmail.com  Port: 587  Email : techy0342@gmail.com  Password: ocqklayhgylrvqdi   Ignore Certificate Revocation List  False  Secure Connection : Start TLS  Connect.
+Then below Send SMTP Email  add message box  Text : “Email sent successfully”.
+Run and enter another gmail address like tanny4030@gmail.com. Message box “Email Sent Sucessfully”. 
+`;
+
+</script>
+
+</body>
+</html>
